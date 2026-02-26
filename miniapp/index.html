@@ -522,9 +522,10 @@ if (tg) {
 // initData → her API isteğinde header olarak gönderilir
 const INIT_DATA = tg?.initData || '';
 const IS_DEV    = !INIT_DATA; // Tarayıcıdan açılıyorsa dev mode
+const SERVER_URL = 'https://bj-9cxv.onrender.com';
 
 // Dev modda sahte kullanıcı ID
-const DEV_USER_ID  = '99999';
+const DEV_USER_ID  = '12345';
 const DEV_USER_NAME = 'DevUser';
 
 // ══════════════════════════════════════════════════════════════════
@@ -535,9 +536,10 @@ let wsRetry = 0;
 
 function connectWS() {
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const wsHost = 'bj-9cxv.onrender.com';
   const url   = IS_DEV
-    ? `${proto}//${location.host}?devUserId=${DEV_USER_ID}`
-    : `${proto}//${location.host}?initData=${encodeURIComponent(INIT_DATA)}`;
+    ? `wss://${wsHost}?devUserId=${DEV_USER_ID}`
+    : `wss://${wsHost}?initData=${encodeURIComponent(INIT_DATA)}`;
 
   ws = new WebSocket(url);
 
@@ -785,7 +787,7 @@ async function api(method, path, body) {
     headers['x-telegram-init-data'] = INIT_DATA;
   }
 
-  const res = await fetch(path, {
+  const res = await fetch(SERVER_URL + path, {
     method,
     headers,
     body: body ? JSON.stringify(body) : undefined,
